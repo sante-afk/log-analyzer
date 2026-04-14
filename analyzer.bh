@@ -9,10 +9,12 @@ show_menu() {
       |___|                 |___|             
 "
         echo "1. check failed auth for user"
-        echo "2. exit"
+        echo "2. chech new sessions"
+	echo "3. exit"
 }
 
 dir_check_auth="./scripts/log-pass.bh"
+dir_check_new_sessions="./scripts/log-sessions.bh"
 
 if [ ! -d "./logs" ]; then
 	sudo mkdir "./logs"
@@ -28,13 +30,22 @@ while true; do
 	if [ "$choice" = "1" ]; then
 		output=$(sudo bash "$dir_check_auth")
 		echo "$output"
-		read -p "save logs? (y/n): " saveLogAuth
-		if [ "$saveLogAuth" = "y" ]; then
+		read -p "save logs? (y/n): " save_log
+		if [ "$save_log" = "y" ]; then
 			save_path="$dir_logs/log_auth$(date +%Y%m%d_%H%M%S).txt"
 			echo "$output" > "$save_path"
 			echo "log save -> $(realpath "$save_path")"
 		fi
 	elif [ "$choice" = "2" ]; then
+		output=$(sudo bash "$dir_check_new_sessions")
+		echo "$output"
+		read -p "save logs? (y/n): " save_log
+		if [ "$save_log" = "y" ]; then
+			save_path="$dir_logs/log_sessions$(date +%Y%m%d_%H%M%S).txt"
+			echo "$output" > "$save_path"
+			echo "log save -> $(realpath "$save_path")"
+		fi
+	elif [ "$choice" = "3" ]; then
 		exit 0
 	fi
 done
