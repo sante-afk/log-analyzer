@@ -9,12 +9,14 @@ show_menu() {
       |___|                 |___|             
 "
         echo "1. check failed auth for user"
-        echo "2. chech new sessions"
-	echo "3. exit"
+        echo "2. check new sessions"
+	echo "3. check suspicious processes"
+	echo "0. exit"
 }
 
 dir_check_auth="./scripts/log-pass.bh"
 dir_check_new_sessions="./scripts/log-sessions.bh"
+dir_check_suspicious_processe="./scripts/log-aux.bh"
 
 if [ ! -d "./logs" ]; then
 	sudo mkdir "./logs"
@@ -46,6 +48,15 @@ while true; do
 			echo "log save -> $(realpath "$save_path")"
 		fi
 	elif [ "$choice" = "3" ]; then
+                output=$(sudo bash "$dir_check_suspicious_processe")
+                echo "$output"
+                read -p "save logs? (y/n): " save_log
+                if [ "$save_log" = "y" ]; then
+                        save_path="$dir_logs/log_suspicious_processe$(date +%Y%m%d_%H%M%S).txt"
+                        echo "$output" > "$save_path"
+                        echo "log save -> $(realpath "$save_path")"
+                fi
+	elif [ "$choice" = "0" ]; then
 		exit 0
 	fi
 done

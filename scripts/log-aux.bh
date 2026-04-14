@@ -1,0 +1,3 @@
+#!/bin/bash
+echo "USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND"
+sudo ps aux | grep -E "nc|netcat|ncat|socat|python -c|bash -i|curl.*\|" | grep -v grep
