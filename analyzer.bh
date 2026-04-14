@@ -1,0 +1,26 @@
+#!/bin/bash
+
+show_menu() {
+        echo "
+ _                         _                  
+| |___ ___ ___ ___ ___ ___| |_ _ ___ ___ ___  
+| | . | . |___| .'|   | .'| | | |- _| -_|  _| 
+|_|___|_  |   |__,|_|_|__,|_|_  |___|___|_|   
+      |___|                 |___|             
+"
+        echo "1. check auth failed for user"
+        echo "2. exit"
+}
+
+dir_check_auth="./scripts/log-pass.bh"
+
+while true; do
+	show_menu
+	read choice
+	
+	if [ "$choice" = "1" ]; then
+		sudo bash "$dir_check_auth"
+	elif [ "$choice" = "2" ]; then
+		exit 0
+	fi
+done

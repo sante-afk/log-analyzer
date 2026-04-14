@@ -1,0 +1,2 @@
+#!/bin/bash
+sudo journalctl | grep "password check failed for user"
