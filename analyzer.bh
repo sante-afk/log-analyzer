@@ -8,18 +8,32 @@ show_menu() {
 |_|___|_  |   |__,|_|_|__,|_|_  |___|___|_|   
       |___|                 |___|             
 "
-        echo "1. check auth failed for user"
+        echo "1. check failed auth for user"
         echo "2. exit"
 }
 
 dir_check_auth="./scripts/log-pass.bh"
+
+if [ ! -d "./logs" ]; then
+	sudo mkdir "./logs"
+fi
+
+dir_logs="./logs"
+sudo chown $USER:$USER "$dir_logs"
 
 while true; do
 	show_menu
 	read choice
 	
 	if [ "$choice" = "1" ]; then
-		sudo bash "$dir_check_auth"
+		output=$(sudo bash "$dir_check_auth")
+		echo "$output"
+		read -p "save logs? (y/n): " saveLogAuth
+		if [ "$saveLogAuth" = "y" ]; then
+			save_path="$dir_logs/log_auth$(date +%Y%m%d_%H%M%S).txt"
+			echo "$output" > "$save_path"
+			echo "log save -> $(realpath "$save_path")"
+		fi
 	elif [ "$choice" = "2" ]; then
 		exit 0
 	fi
